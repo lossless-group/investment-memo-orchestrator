@@ -222,7 +222,7 @@ Return JSON in this format:
     completion = complete(
         f"{VISUALIZATION_SYSTEM_PROMPT}\n\n---\n\n{user_prompt}",
         max_tokens=4000,
-        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
     )
     if not completion.ok:
         print(f"   ⚠️  Visualization analysis failed: "

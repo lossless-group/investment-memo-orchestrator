@@ -145,7 +145,7 @@ Output the full section with links enriched."""
             completion = complete(
                 f"{LINK_ENRICHMENT_SYSTEM_PROMPT}\n\n---\n\n{user_prompt}",
                 max_tokens=8000,
-                model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+                model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
             )
             if not completion.ok:
                 # One section failing must not abandon the rest — the loop below

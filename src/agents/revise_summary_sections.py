@@ -514,7 +514,7 @@ def revise_summary_sections(state: Dict[str, Any]) -> Dict[str, Any]:
     print(f"     Traction: {traction_data[:80]}..." if len(traction_data) > 80 else f"     Traction: {traction_data}")
     print(f"     Market: {market_data[:80]}..." if len(market_data) > 80 else f"     Market: {market_data}")
 
-    model = os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929")
+    model = os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5")
 
     messages = []
 

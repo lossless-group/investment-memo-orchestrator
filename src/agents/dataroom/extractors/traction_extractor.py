@@ -478,7 +478,7 @@ Return ONLY the JSON object, no other text."""
 
             max_tokens=2500,
 
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-5-5",
 
         )
 

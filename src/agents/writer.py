@@ -20,7 +20,7 @@ _TIMEOUT = 600
 # Temperature was 0.7 here. The provider pins prose generation to 0, which AGENTS.md
 # §8 permits either way — sampling temperature is explicitly allowed to vary because
 # it must not change the cited facts, the source set, or the section structure.
-_MODEL = os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929")
+_MODEL = os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5")
 from ..artifacts import sanitize_filename, save_section_artifact
 from ..versioning import VersionManager
 from ..frame_context import writer_block

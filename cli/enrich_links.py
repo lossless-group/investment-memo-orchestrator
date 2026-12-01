@@ -195,9 +195,8 @@ def enrich_with_organization_links(
         return content
 
     model = ChatAnthropic(
-        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         api_key=api_key,
-        temperature=0,
     )
 
     system_prompt = """You are a link enrichment specialist for investment memos.

@@ -521,7 +521,7 @@ def _synthesize_via_claude(
     }
     _all_markers = [str(n) for n in range(1, len(matching) + 1)]
 
-    model_id = os.environ.get("DEFAULT_MODEL", "claude-sonnet-4-5-20250929")
+    model_id = os.environ.get("DEFAULT_MODEL", "claude-sonnet-5-5")
 
     try:
         # System prompt folded into the body. It states the closed-corpus rule

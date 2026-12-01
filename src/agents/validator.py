@@ -179,7 +179,7 @@ Return your validation as JSON matching the schema in your system prompt."""
     completion = complete(
         f"{system_prompt}\n\n---\n\n{user_prompt}",
         max_tokens=4000,
-        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         timeout=_TIMEOUT,
     )
     if not completion.ok:

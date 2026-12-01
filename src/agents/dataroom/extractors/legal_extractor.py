@@ -441,7 +441,7 @@ Respond with JSON only, no prose:
 
             max_tokens=2000,
 
-            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
 
         )
         raw = completion.text

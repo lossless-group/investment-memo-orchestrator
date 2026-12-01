@@ -1055,7 +1055,7 @@ Return ONLY the JSON object, no other text."""
 
             max_tokens=4000,
 
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-5-5",
 
         )
         # LLMResponse already knows how to do this. `.ok` separates a failed

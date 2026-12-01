@@ -112,7 +112,7 @@ def _extract_one(sf, max_chars: int) -> Dict[str, Any]:
     completion = complete(
         f"{EXTRACTION_SYSTEM}\n\n---\n\n{user}",
         max_tokens=4000,
-        model=os.environ.get("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.environ.get("DEFAULT_MODEL", "claude-sonnet-5-5"),
         timeout=_TIMEOUT,
     )
     if not completion.ok:

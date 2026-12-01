@@ -60,7 +60,7 @@ def apply_correction_to_section(
     completion = complete(
         prompt,
         max_tokens=8000,
-        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         timeout=_TIMEOUT,
     )
     if not completion.ok:

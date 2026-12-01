@@ -115,7 +115,7 @@ Return your research as valid JSON matching the schema provided in your system p
     completion = complete(
         f"{RESEARCH_SYSTEM_PROMPT}\n\n---\n\n{user_prompt}",
         max_tokens=4000,
-        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         timeout=600,
     )
     if not completion.ok:

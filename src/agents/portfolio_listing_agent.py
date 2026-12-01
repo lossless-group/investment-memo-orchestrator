@@ -176,7 +176,7 @@ def portfolio_listing_agent(state: MemoState) -> Dict[str, Any]:
         completion = complete(
             f"{PORTFOLIO_LISTING_SYSTEM_PROMPT}\n\n---\n\n{user_content}",
             max_tokens=8000,
-            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
             timeout=_TIMEOUT,
         )
         if not completion.ok:

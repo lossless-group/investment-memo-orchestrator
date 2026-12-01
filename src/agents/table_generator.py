@@ -436,7 +436,7 @@ def detect_prose_tables(
             # table. .replace cannot be broken by editing the example.
             + PROSE_DETECTION_PROMPT.replace("{content}", content),
             max_tokens=4000,
-            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         )
         if not completion.ok:
             print(f"    Warning: Prose detection failed for {section_name}: "

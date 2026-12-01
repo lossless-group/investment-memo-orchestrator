@@ -186,13 +186,13 @@ Return JSON:
 Be rigorous. High scores (8+) should be rare. Identify specific examples from the content."""
 
     response = client.messages.create(
-        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         max_tokens=2000,
         messages=[{"role": "user", "content": prompt}]
     )
 
     # Parse response
-    content = response.content[0].text
+    content = next((b.text for b in response.content if b.type == "text"), "")
 
     try:
         # Try direct JSON parse

@@ -152,7 +152,7 @@ JSON Response:"""
     completion = complete_with_retry(
         prompt,
         max_tokens=1000,
-        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         label=f"score {dimension.name!r}",
     )
     if not completion.ok:

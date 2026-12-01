@@ -397,7 +397,7 @@ def main():
     )
     parser.add_argument(
         "--model",
-        default=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+        default=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
         help="Model to use for evaluation"
     )
 
@@ -482,7 +482,6 @@ def main():
     model = ChatAnthropic(
         model=args.model,
         api_key=api_key,
-        temperature=0.3,  # Lower temperature for consistent scoring
         max_tokens=1000
     )
 

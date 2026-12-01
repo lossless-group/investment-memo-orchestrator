@@ -10,7 +10,7 @@ This runs the scraper first, then uses Claude to:
 Usage:
     python cli/correct_pdf_citations.py path/to/research.pdf
     python cli/correct_pdf_citations.py path/to/research.pdf --output output/parsed/
-    python cli/correct_pdf_citations.py path/to/research.pdf --model claude-sonnet-4-20250514
+    python cli/correct_pdf_citations.py path/to/research.pdf --model claude-sonnet-5-5
 """
 
 import argparse
@@ -37,7 +37,7 @@ Examples:
     python cli/correct_pdf_citations.py report.pdf --output output/parsed/
 
     # Use a specific model
-    python cli/correct_pdf_citations.py report.pdf --model claude-sonnet-4-20250514
+    python cli/correct_pdf_citations.py report.pdf --model claude-sonnet-5-5
 
 Output:
     In addition to standard scraper output, creates:
@@ -59,8 +59,8 @@ Output:
 
     parser.add_argument(
         "--model",
-        default="claude-sonnet-4-20250514",
-        help="Claude model to use (default: claude-sonnet-4-20250514)"
+        default="claude-sonnet-5-5",
+        help="Claude model to use (default: claude-sonnet-5-5)"
     )
 
     parser.add_argument(

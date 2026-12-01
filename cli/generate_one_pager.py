@@ -154,12 +154,11 @@ def main():
     print(f"\nExtracting content slots for {company_name}...")
     try:
         response = client.messages.create(
-            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-5-20250929"),
+            model=os.getenv("DEFAULT_MODEL", "claude-sonnet-5-5"),
             max_tokens=2000,
-            temperature=0.1,
             messages=[{"role": "user", "content": prompt}]
         )
-        slots = _parse_extraction_response(response.content[0].text)
+        slots = _parse_extraction_response(next((b.text for b in response.content if b.type == "text"), ""))
     except Exception as e:
         print(f"Error extracting content: {e}")
         sys.exit(1)

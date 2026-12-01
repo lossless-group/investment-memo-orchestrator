@@ -32,7 +32,7 @@ from ..llm_provider import complete
 _TEXT_TIMEOUT = 240
 _VISION_TIMEOUT = 900
 
-_VISION_MODEL = "claude-sonnet-4-5-20250929"
+_VISION_MODEL = "claude-sonnet-5-5"
 
 
 def _render_pages_to_files(

@@ -433,7 +433,7 @@ IMPORTANT:
 
             max_tokens=4096,
 
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-5-5",
 
         )
 

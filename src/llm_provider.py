@@ -445,7 +445,7 @@ def _via_api(
     model: Optional[str],
 ) -> LLMResponse:
     """Run through the metered API. The fallback, not the default."""
-    model = model or "claude-sonnet-4-5-20250929"
+    model = model or "claude-sonnet-5-5"
 
     content: List[Dict[str, Any]] = []
     for path in images or []:
@@ -470,12 +470,13 @@ def _via_api(
         response = Anthropic().messages.create(
             model=model,
             max_tokens=max_tokens,
-            temperature=0,
             messages=[{"role": "user", "content": content}],
         )
         usage = getattr(response, "usage", None)
+        # Current models think by default, so block 0 can be a thinking block.
+        text = next((b.text for b in response.content if b.type == "text"), "")
         return LLMResponse(
-            text=response.content[0].text,
+            text=text,
             provider="api",
             model=model,
             usage={
