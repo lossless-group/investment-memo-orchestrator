@@ -312,6 +312,17 @@ def main():
             company_stage = company_data.get("stage")
             research_notes = company_data.get("notes")
 
+            # A retrospective memo limited to what was knowable on a past date
+            # (src/as_of.py): date-filter every Perplexity search and switch off
+            # the web research that can't be filtered.
+            as_of = company_data.get("as_of_date")
+            if as_of:
+                from datetime import date as _date
+                _date.fromisoformat(str(as_of))
+                os.environ["MEMOPOP_AS_OF"] = str(as_of)
+                os.environ["USE_WEB_SEARCH"] = "false"
+                console.print(f"[bold yellow]As of {as_of}:[/bold yellow] web search limited to pages published by then")
+
             # Load disambiguation exclusion list (URLs of wrong entities)
             disambiguation_raw = company_data.get("disambiguation", [])
             disambiguation_excludes = []

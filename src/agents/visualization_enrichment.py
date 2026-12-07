@@ -90,6 +90,8 @@ def find_visualizations_with_perplexity(company_name: str, section_context: str)
             api_key=perplexity_api_key,
             base_url="https://api.perplexity.ai"
         )
+        from ..as_of import as_of_client
+        client = as_of_client(client)
 
         # Create search query for visualizations
         query = f"""Find publicly accessible charts, graphs, infographics, or technical diagrams related to {company_name}.

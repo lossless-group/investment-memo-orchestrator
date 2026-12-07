@@ -213,6 +213,8 @@ def fact_verifier_agent(state: MemoState) -> Dict[str, Any]:
         base_url="https://api.perplexity.ai",
         default_headers={"User-Agent": "InvestmentMemoOrchestrator/1.0"}
     )
+    from ..as_of import as_of_client
+    perplexity_client = as_of_client(perplexity_client)
 
     # Collect claims that need verification (skip already-verified ones)
     sections_results = fact_check_data.get("fact_check_results", [])

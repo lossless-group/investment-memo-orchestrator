@@ -571,6 +571,8 @@ def perplexity_section_researcher_agent(state: MemoState) -> Dict[str, Any]:
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
         }
     )
+    from ..as_of import as_of_client
+    client = as_of_client(client)
 
     # Get output directory from state (created at workflow start)
     from ..utils import get_output_dir_from_state

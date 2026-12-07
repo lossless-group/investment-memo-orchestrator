@@ -388,6 +388,8 @@ def citation_enrichment_agent(state: MemoState) -> Dict[str, Any]:
                 "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
             }
         )
+        from ..as_of import as_of_client
+        perplexity_client = as_of_client(perplexity_client)
     except ImportError:
         print("Warning: openai package not installed, skipping citation enrichment")
         return {

@@ -374,6 +374,8 @@ def competitive_landscape_researcher(state: MemoState) -> Dict[str, Any]:
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
         }
     )
+    from ..as_of import as_of_client
+    perplexity_client = as_of_client(perplexity_client)
 
     # Get output directory
     try:

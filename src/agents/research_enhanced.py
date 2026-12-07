@@ -167,6 +167,8 @@ class PerplexityProvider(WebSearchProvider):
                 api_key=api_key,
                 base_url="https://api.perplexity.ai"
             )
+            from ..as_of import as_of_client
+            self.client = as_of_client(self.client)
         except ImportError:
             raise ImportError("openai not installed. Run: pip install openai")
 

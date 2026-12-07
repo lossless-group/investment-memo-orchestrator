@@ -377,6 +377,12 @@ def _via_cli(
     ]
     if model:
         command += ["--model", model]
+    # A memo written as of a past date (src/as_of.py) must not reach the live
+    # web through Claude Code's own tools: the seat's WebSearch found a 2026
+    # acquisition for an as-of-2023 memo (2026-12-07).
+    from .as_of import as_of_date
+    if as_of_date():
+        command += ["--disallowedTools", "WebSearch", "WebFetch"]
     if paths:
         command += ["--allowedTools", "Read"]
         for directory in {p.parent for p in paths}:

@@ -109,6 +109,16 @@ Focus on providing the type and quality of information that would be needed for 
 
 Return your research as valid JSON matching the schema provided in your system prompt."""
 
+    # A memo written as of a past date (src/as_of.py): keep the research there.
+    from ..as_of import as_of_date
+    if as_of_date():
+        user_prompt += (
+            f"\n\nWrite this research as of {as_of_date():%B %d, %Y}. Include only "
+            "information available on or before that date. Leave out anything you "
+            "know happened later: financings, partnerships, acquisitions, results, "
+            "people and company news after that date."
+        )
+
     # Call Claude for research. The system prompt carries the JSON schema, so it
     # is folded into the body: the CLI path substitutes its own system prompt and
     # would otherwise drop the very thing the parse below depends on.

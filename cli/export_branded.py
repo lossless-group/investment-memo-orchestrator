@@ -739,6 +739,11 @@ def convert_to_branded_html(
         f.write(markdown_content)
 
     title, company = extract_title_from_markdown(temp_input_path)
+    # A deal config may name the company for display ("Unnatural Products"),
+    # where the folder name has none ("UnnaturalProducts").
+    if isinstance(company_data, dict) and company_data.get('display_name'):
+        company = company_data['display_name']
+        title = f"{company} - Investment Memo"
 
     # Now strip redundant H1 title from markdown (HTML template already provides header)
     # Pattern: "# Investment Memo: CompanyName" or "# CompanyName" at start of file

@@ -364,6 +364,11 @@ def socials_enrichment_agent(state: MemoState) -> Dict[str, Any]:
     Returns:
         Updated state with social links added
     """
+    from ..as_of import as_of_date
+    if as_of_date():
+        # Live social profiles describe the company today, not as of the memo's date.
+        return {"messages": [f"Socials enrichment skipped - memo is as of {as_of_date()}"]}
+
     from pathlib import Path
     from ..utils import get_latest_output_dir
 
